@@ -11,7 +11,7 @@
       +h+'body.chon h1,'+h+'.cover h1{padding-left:0}'
       +h+'body.chon:before{position:fixed;inset:0;width:auto;aspect-ratio:auto;background:'+u('nen-'+n)+' center/cover no-repeat}'
       +h+'.cover{background:'+u('nen-'+n)+' center/cover no-repeat}'
-      +h+'body.chon main{padding-bottom:40px}'
+      +h+'body.chon main{padding-bottom:100px}'
       +h+'body.chon main>:is(h2,.cu,.note),'+h+'.cover :is(ol,ul,.note){background:#ffffffd9;border-radius:12px;padding-top:.5em;padding-bottom:.5em}'
       +h+'body.chon main>:is(h2,.cu,.note),'+h+'.cover .note{padding-left:.8em;padding-right:.8em}';
   });
@@ -35,7 +35,9 @@
       // Đang dùng nền đen thì trả về nền trắng để thấy được hình
       if(C.nen==='#121212'){C.nen='#ffffff';C.chu='#5a2d0c'}
       try{localStorage.setItem(K,JSON.stringify(C))}catch(q){}
-      H.dataset.anh=C.anh;if(H.classList.contains('toi'))location.reload();to();
+      if(window.TC){for(var k in C)TC.C[k]=C[k];TC.mau()}else H.dataset.anh=C.anh;
+      to();
     };
+    document.addEventListener('doi-nen',to);
   });
 })();

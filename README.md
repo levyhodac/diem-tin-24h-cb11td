@@ -28,6 +28,7 @@ Báo tự tạo khoảng 5:47 sáng (giờ Việt Nam), có hôm trễ. Muốn t
 | `mau-chon.html` | Mẫu trang chọn báo |
 | `mau-zalo.html` | Mẫu trang tin soạn sẵn |
 | `be-co.js` | Bé Cò Đưa Tin: hình vẽ, lời chào và các mẹo (dòng `MEO`) |
+| `tuy-chinh.js` | Thanh Tùy chỉnh, dùng chung mọi trang |
 | `hinh-nen.js` | Danh sách 6 hình nền và phần cho người đọc tự đổi |
 | Các file `.webp` | Ảnh nền |
 | `page-flip.js` | Thư viện lật trang StPageFlip 2.0.7 (giấy phép MIT) |
@@ -38,7 +39,7 @@ Báo tự tạo khoảng 5:47 sáng (giờ Việt Nam), có hôm trễ. Muốn t
 - **Thêm, bớt, đổi thứ tự báo:** sửa mục `BAO` trong `build.py`.
 - **Số tin trong tin Zalo:** `SO_TIN_ZALO` trong `build.py`.
 - **Giờ chạy:** dòng `cron` trong `hang-ngay.yml`, tính theo giờ quốc tế (giờ Việt Nam trừ 7).
-- **Màu, font, cỡ chữ mặc định:** dòng `MAC=` trong `mau.html`, và dòng `:root` trong `mau-chon.html`.
+- **Màu, font, cỡ chữ mặc định:** mục `MAC` trong `tuy-chinh.js`.
 
 Sửa xong nhớ chạy lại workflow.
 
