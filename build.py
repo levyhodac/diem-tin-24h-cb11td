@@ -1,5 +1,5 @@
 """Đọc RSS các báo -> tạo báo lật và tin nhắn Zalo. Không cần cài thêm thư viện."""
-import html, re, shutil, sys, time, urllib.error, urllib.request
+import gzip, html, re, shutil, sys, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -21,7 +21,7 @@ BAO = [
         ("Chính trị", "https://thanhnien.vn/rss/chinh-tri.rss", 4),
         ("Thời sự", "https://thanhnien.vn/rss/thoi-su.rss", 4),
         ("Thế giới", "https://thanhnien.vn/rss/the-gioi.rss", 2),
-        ("Tin 24h", "https://thanhnien.vn/rss/tin-24h.rss", 6)]),
+        ("Tin mới", "https://thanhnien.vn/rss/home.rss", 6)]),
     ("tuoi-tre", "Báo Tuổi Trẻ", "tuoitre.vn", [
         ("Thời sự", "https://tuoitre.vn/rss/thoi-su.rss", 6),
         ("Thế giới", "https://tuoitre.vn/the-gioi.rss", 4),
@@ -73,12 +73,20 @@ def when(s):
     return d.astimezone(VN) if d.tzinfo else d.replace(tzinfo=VN)
 
 
+def giai_nen(data):
+    """Một số báo luôn gửi dữ liệu nén."""
+    for _ in range(2):
+        if data[:2] == b"\x1f\x8b":
+            data = gzip.decompress(data)
+    return data
+
+
 def tai(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; DiemTin24h/1.0)"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; DiemTin24h/1.0)", "Accept-Encoding": "gzip"})
     for lan in (1, 2):  # mạng chập chờn thì thử lại một lần
         try:
             with urllib.request.urlopen(req, timeout=40) as r:
-                return r.read()
+                return giai_nen(r.read())
         except urllib.error.HTTPError:
             raise  # báo từ chối thì thôi, không thử lại
         except OSError:
@@ -91,7 +99,7 @@ def doc_xml(data):
     try:
         return ET.fromstring(data.strip())
     except ET.ParseError as e:
-        ghi(f"RSS có lỗi định dạng ({e}), đọc lại sau khi làm sạch")
+        ghi(f"RSS có lỗi định dạng ({e}; mở đầu: {data[:12]!r}), đọc lại sau khi làm sạch")
         t = data.decode("utf-8", "replace")
         t = re.sub(r"[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]", "", t)
         t = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", t[max(0, t.find("<")):])
@@ -186,17 +194,28 @@ def read_feed(url):
 
 
 def collect(muc):
-    seen, sections = set(), []
-    for name, url, n in muc:
-        picked = []
-        for x in read_feed(url):
+    seen, sections, thua = set(), [], []
+
+    def lay(ds, n):
+        ra = []
+        for x in ds:
             key = x["title"].lower()
-            if len(picked) < n and key not in seen and x["link"] not in seen:
+            if len(ra) < n and key not in seen and x["link"] not in seen:
                 seen.update((key, x["link"]))
-                picked.append(x)
-        if picked:
-            sections.append((name, picked))
-    return sections
+                ra.append(x)
+        return ra
+
+    for name, url, n in muc:
+        ds = read_feed(url)
+        sections.append((name, lay(ds, n)))
+        thua.append(ds)
+    # Mục nào thiếu tin thì lấy bù từ mục còn dư (ưu tiên mục cuối)
+    thieu = sum(n for _, _, n in muc) - sum(len(p) for _, p in sections)
+    for (_, p), ds in list(zip(sections, thua))[::-1]:
+        them = lay(ds, thieu)
+        p += them
+        thieu -= len(them)
+    return [(name, p) for name, p in sections if p]
 
 
 def highlights(sections):
