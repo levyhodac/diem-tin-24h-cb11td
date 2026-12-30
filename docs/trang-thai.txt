@@ -1,4 +1,4 @@
-30/12/2026 12:06
+30/12/2026 12:18
 https://dangcongsan.vn/tin-hoat-dong: 24 tin mới (trang có 25 bài, 24 bài rõ ngày)
 https://dangcongsan.vn/xay-dung-dang: 1 tin mới (trang có 6 bài, 6 bài rõ ngày)
 XONG Cổng thông tin điện tử Đảng Cộng sản Việt Nam: 12 tin, 9 trang.
@@ -12,7 +12,7 @@ https://tuoitre.vn/the-gioi.rss: 30 tin mới
 https://tuoitre.vn/home.rss: 50 tin mới
 XONG Báo Tuổi Trẻ: 16 tin, 10 trang.
 https://nhandan.vn/rss/chinhtri-1171.rss: 38 tin mới
-https://nhandan.vn/rss/xahoi-1211.rss: 30 tin mới
+https://nhandan.vn/rss/xahoi-1211.rss: 29 tin mới
 https://nhandan.vn/rss/thegioi-1231.rss: 19 tin mới
 https://nhandan.vn/rss/home.rss: 50 tin mới
 XONG Báo Nhân Dân: 16 tin, 10 trang.
