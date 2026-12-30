@@ -1,22 +1,18 @@
-30/12/2026 10:58
+30/12/2026 11:02
 https://dangcongsan.vn/tin-hoat-dong: 24 tin mới (trang có 25 bài, 24 bài rõ ngày)
 https://dangcongsan.vn/xay-dung-dang: 1 tin mới (trang có 6 bài, 6 bài rõ ngày)
-XONG Cổng thông tin điện tử Đảng Cộng sản Việt Nam: 9 tin, 7 trang.
+XONG Cổng thông tin điện tử Đảng Cộng sản Việt Nam: 12 tin, 9 trang.
 https://thanhnien.vn/rss/chinh-tri.rss: 3 tin mới
 https://thanhnien.vn/rss/thoi-su.rss: 50 tin mới
 https://thanhnien.vn/rss/the-gioi.rss: 22 tin mới
-CẢNH BÁO: không đọc được https://thanhnien.vn/rss/tin-24h.rss: HTTP Error 404: Not Found
-XONG Báo Thanh Niên: 9 tin, 7 trang.
+https://thanhnien.vn/rss/home.rss: 60 tin mới
+XONG Báo Thanh Niên: 16 tin, 11 trang.
 https://tuoitre.vn/rss/thoi-su.rss: 50 tin mới
-https://tuoitre.vn/the-gioi.rss: 25 tin mới
+https://tuoitre.vn/the-gioi.rss: 30 tin mới
 https://tuoitre.vn/home.rss: 50 tin mới
 XONG Báo Tuổi Trẻ: 16 tin, 10 trang.
-RSS có lỗi định dạng (not well-formed (invalid token): line 1, column 0), đọc lại sau khi làm sạch
-CẢNH BÁO: không đọc được https://nhandan.vn/rss/chinhtri-1171.rss: not well-formed (invalid token): line 1, column 1
-RSS có lỗi định dạng (not well-formed (invalid token): line 1, column 0), đọc lại sau khi làm sạch
-CẢNH BÁO: không đọc được https://nhandan.vn/rss/xahoi-1211.rss: not well-formed (invalid token): line 1, column 2
-RSS có lỗi định dạng (not well-formed (invalid token): line 1, column 0), đọc lại sau khi làm sạch
-CẢNH BÁO: không đọc được https://nhandan.vn/rss/thegioi-1231.rss: not well-formed (invalid token): line 1, column 1
-RSS có lỗi định dạng (not well-formed (invalid token): line 1, column 0), đọc lại sau khi làm sạch
-CẢNH BÁO: không đọc được https://nhandan.vn/rss/home.rss: not well-formed (invalid token): line 1, column 1
-CẢNH BÁO: Báo Nhân Dân lấy được quá ít tin, hôm nay bỏ qua.
+https://nhandan.vn/rss/chinhtri-1171.rss: 37 tin mới
+https://nhandan.vn/rss/xahoi-1211.rss: 30 tin mới
+https://nhandan.vn/rss/thegioi-1231.rss: 20 tin mới
+https://nhandan.vn/rss/home.rss: 50 tin mới
+XONG Báo Nhân Dân: 16 tin, 10 trang.
