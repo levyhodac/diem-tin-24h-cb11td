@@ -1,5 +1,5 @@
 """Đọc RSS các báo -> tạo báo lật và tin nhắn Zalo. Không cần cài thêm thư viện."""
-import html, re, shutil, sys, urllib.request
+import html, re, shutil, sys, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -33,8 +33,7 @@ BAO = [
         ("Tin mới", "https://nhandan.vn/rss/home.rss", 6)]),
 ]
 # Nút mở trang ngoài: (tên, ghi chú, link)
-LIEN_KET = [("Báo in Nhân Dân hằng ngày ↗", "Mở trang nhandan.vn, có thể cần đăng nhập bằng Zalo để đọc",
-             "https://nhandan.vn/nhan-dan-hang-ngay/")]
+LIEN_KET = []
 SO_TIN_ZALO = 6
 SO_NGAY = 7  # trang không có RSS: chỉ lấy tin trong số ngày này
 DAI_TOI_DA = 230  # số ký tự tối đa của đoạn dẫn
@@ -45,6 +44,12 @@ NOW = datetime.now(VN)
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
 esc = html.escape
+NHAT_KY = []  # ghi ra docs/trang-thai.txt để dễ tìm lỗi
+
+
+def ghi(chu):
+    print(chu)
+    NHAT_KY.append(chu)
 
 
 def clean(s):
@@ -70,8 +75,27 @@ def when(s):
 
 def tai(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; DiemTin24h/1.0)"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+    for lan in (1, 2):  # mạng chập chờn thì thử lại một lần
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read()
+        except urllib.error.HTTPError:
+            raise  # báo từ chối thì thôi, không thử lại
+        except OSError:
+            if lan == 2:
+                raise
+            time.sleep(5)
+
+
+def doc_xml(data):
+    try:
+        return ET.fromstring(data.strip())
+    except ET.ParseError as e:
+        ghi(f"RSS có lỗi định dạng ({e}), đọc lại sau khi làm sạch")
+        t = data.decode("utf-8", "replace")
+        t = re.sub(r"[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]", "", t)
+        t = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", t[max(0, t.find("<")):])
+        return ET.fromstring(re.sub(r"^<\?xml.*?\?>", "", t, flags=re.S).strip())
 
 
 class DocTrang(HTMLParser):
@@ -108,7 +132,7 @@ def read_page(url):
         d = DocTrang()
         d.feed(tai(url).decode("utf-8", "replace"))
     except Exception as e:
-        print(f"CẢNH BÁO: không đọc được {url}: {e}")
+        ghi(f"CẢNH BÁO: không đọc được {url}: {e}")
         return []
     mau, bai, x = url.rstrip("/") + "/", {}, None
     for link, chu in d.ra:
@@ -136,7 +160,7 @@ def read_page(url):
     tat = [b for b in bai.values() if b["title"]]
     # Bài không rõ ngày thì bỏ, vì có thể là bài cũ trong mục "Tin đọc nhiều"
     items = sorted((b for b in tat if b["t"] and b["t"] > NOW - timedelta(days=SO_NGAY)), key=lambda b: b["t"], reverse=True)
-    print(f"{url}: {len(items)} tin mới (trang có {len(tat)} bài, {sum(bool(b['t']) for b in tat)} bài rõ ngày)")
+    ghi(f"{url}: {len(items)} tin mới (trang có {len(tat)} bài, {sum(bool(b['t']) for b in tat)} bài rõ ngày)")
     return items
 
 
@@ -144,9 +168,9 @@ def read_feed(url):
     if not url.endswith(".rss"):
         return read_page(url)
     try:
-        root = ET.fromstring(tai(url).strip())
+        root = doc_xml(tai(url))
     except Exception as e:
-        print(f"CẢNH BÁO: không đọc được {url}: {e}")
+        ghi(f"CẢNH BÁO: không đọc được {url}: {e}")
         return []
     items = []
     for it in root.iter("item"):
@@ -157,7 +181,7 @@ def read_feed(url):
         if t and t < NOW - timedelta(hours=26):
             continue
         items.append(dict(title=title, link=link, desc=shorten(clean(it.findtext("description"))), t=t))
-    print(f"{url}: {len(items)} tin mới")
+    ghi(f"{url}: {len(items)} tin mới")
     return items
 
 
@@ -228,7 +252,7 @@ def cuon_bao(ma, ten, web, sections, day, date_vn, days):
             .replace("{{DESC}}", esc(top[0]["title"])).replace("{{SITE}}", SITE).replace("{{PAGES}}", "\n".join(pages)))
     (OUT / day / ma).mkdir(parents=True, exist_ok=True)
     (OUT / day / ma / "index.html").write_text(page, "utf-8")
-    print(f"XONG {ten}: {sum(len(p) for _, p in sections)} tin, {len(pages)} trang.")
+    ghi(f"XONG {ten}: {sum(len(p) for _, p in sections)} tin, {len(pages)} trang.")
 
 
 def main():
@@ -246,7 +270,7 @@ def main():
             papers.append((ma, ten, sections))
             nut.append(f'<a class="bao" href="{SITE}{day}/{ma}/"><b>{esc(ten)}</b><span>{esc(highlights(sections)[0]["title"])}</span></a>')
         else:
-            print(f"CẢNH BÁO: {ten} lấy được quá ít tin, hôm nay bỏ qua.")
+            ghi(f"CẢNH BÁO: {ten} lấy được quá ít tin, hôm nay bỏ qua.")
             nut.append(f'<a class="bao tat" href="https://{web}/" target="_blank" rel="noopener"><b>{esc(ten)} ↗</b><span>Hôm nay chưa lấy được tin, bấm để mở trang gốc</span></a>')
     if not papers:
         sys.exit("LỖI: không báo nào lấy được tin, giữ nguyên số cũ.")
@@ -266,6 +290,7 @@ def main():
                     + ["", "👉 Mời cô chú anh chị bấm vào đây, chọn báo để đọc:", f"{SITE}{day}/", "", f"Nguồn: {ten_bao}"])
     z = (ROOT / "mau-zalo.html").read_text("utf-8")
     (OUT / "zalo.html").write_text(z.replace("{{DATE}}", date_vn).replace("{{MSG}}", esc(msg)), "utf-8")
+    (OUT / "trang-thai.txt").write_text(f"{NOW:%d/%m/%Y %H:%M}\n" + "\n".join(NHAT_KY), "utf-8")
     print("\n" + msg)
 
 
