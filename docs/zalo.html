@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Tin soạn sẵn cho Zalo</title>
+<style>
+body{font:18px/1.5 Arial,sans-serif;max-width:600px;margin:0 auto;padding:16px;background:#f3f5f7;color:#16202a}
+h1{font-size:22px}
+textarea{width:100%;box-sizing:border-box;height:420px;font:inherit;padding:14px;border:1px solid #9aa7b4;border-radius:8px}
+button{width:100%;height:60px;margin:12px 0;font:bold 22px Arial;color:#fff;background:#0b5cad;border:0;border-radius:8px;cursor:pointer}
+</style></head><body>
+<h1>Tin Zalo: Thứ Tư, 30/12/2026</h1>
+<p>Kiểm tra đúng ngày hôm nay rồi bấm nút, sau đó dán vào Zalo.</p>
+<button id="b">Sao chép</button>
+<textarea id="m">📰 ĐIỂM TIN 24H - Thứ Tư, 30/12/2026
+
+1. Hai sáng kiến của Việt Nam tại Hội nghị cấp cao Mê Kông - Lan Thương
+2. Vụ cho vay nặng lãi, kiểm soát tài khoản iCloud đòi nợ: Khởi tố 20 bị can
+3. Cựu Thủ tướng Israel không chịu rời nơi ở, người kế nhiệm phải ở khách sạn
+4. Tổng Bí thư, Chủ tịch nước: Loại bỏ quy định, chính sách cản trở năng suất
+5. Khai mạc lễ hội văn hóa sông nước Cần Thơ: Đường nào bị cấm, gửi xe ở đâu?
+
+👉 Mời cô chú anh chị bấm đọc đầy đủ 9 tin:
+https://levyhodac.github.io/diem-tin-24h-cb11td/2026-12-30/
+
+Nguồn: báo Thanh Niên</textarea>
+<script>
+var b=document.getElementById('b'),m=document.getElementById('m');
+function ok(){b.textContent='Đã sao chép ✓';setTimeout(function(){b.textContent='Sao chép'},2500)}
+function cu(){m.focus();m.select();if(document.execCommand('copy'))ok();else b.textContent='Hãy tự chọn và sao chép'}
+b.onclick=function(){navigator.clipboard?navigator.clipboard.writeText(m.value).then(ok,cu):cu()};
+</script></body></html>
