@@ -257,14 +257,16 @@ def cuon_bao(ma, ten, web, sections, day, date_vn, days):
     """Tạo một cuốn báo lật."""
     top = highlights(sections)
     pages = [f'<div class="page cover"><div class="in"><header><h1>{esc(TEN_BAO)}</h1><b class="ten">{esc(ten)}</b><b>{date_vn}</b><i>{esc(NHOM)}</i></header>'
-             '<h3>Tin nổi bật</h3><ol>' + "".join(f'<li>{esc(x["title"])}</li>' for x in top[:4]) + "</ol></div></div>"]
+             f'<button class="be-co" type="button" data-tin="{sum(len(p) for _, p in sections)}"><span class="loi">Kính chào cô chú anh chị!</span></button>'
+             '<h3>Tin nổi bật</h3><ol>' + "".join(f'<li>{esc(x["title"])}</li>' for x in top[:3]) + "</ol></div></div>"]
     for name, items in sections:
         for i in range(0, len(items), 2):
             pages.append(f'<div class="page"><div class="in"><h3>{esc(name)}</h3>' + "".join(map(story, items[i:i + 2]))
                          + f"</div><footer>{len(pages) + 1}</footer></div>")
     olds = "".join(f'<li><a href="{SITE}{d}/{ma}/">Số ngày {ngay_vn(d)}</a></li>'
                    for d in days if (OUT / d / ma / "index.html").exists())
-    pages.append('<div class="page cover"><div class="in"><h3>Các số trước</h3><ul>' + (olds or "<li>Đây là số đầu tiên.</li>")
+    pages.append('<div class="page cover cuoi-bao"><div class="in"><button class="be-co" type="button"><span class="loi">'
+                 'Cảm ơn cô chú anh chị đã đọc! Mời bấm "Chọn báo" để xem báo khác ạ.</span></button><h3>Các số trước</h3><ul>' + (olds or "<li>Đây là số đầu tiên.</li>")
                  + f'</ul><p class="note">Tin và đoạn dẫn lấy từ {esc(ten)} ({web}), bản quyền thuộc về nguồn tin. '
                  f"Đây là bản điểm tin nội bộ, phi thương mại, không phải ấn phẩm của {esc(ten)}.</p></div></div>")
     page = ((ROOT / "mau.html").read_text("utf-8").replace("{{TITLE}}", esc(f"{TEN_BAO} ({ten}) - {date_vn}"))
@@ -298,12 +300,13 @@ def main():
     cu = "".join(f'<a href="{SITE}{d}/">{ngay_vn(d)}</a>' for d in days)
     ten_bao = ", ".join(ngan(t) for _, t, _ in papers)
     page = (ROOT / "mau-chon.html").read_text("utf-8")
-    for k, v in dict(TITLE=esc(f"{TEN_BAO} - {date_vn}"), DESC=esc(ten_bao), TEN=esc(TEN_BAO), DATE=date_vn, NHOM=esc(NHOM),
+    for k, v in dict(TITLE=esc(f"{TEN_BAO} - {date_vn}"), DESC=esc(ten_bao), TEN=esc(TEN_BAO), SITE=SITE, SOTIN=str(sum(len(p) for _, _, sec in papers for _, p in sec)), DATE=date_vn, NHOM=esc(NHOM),
                      NUT="\n".join(nut), CU=f'<div class="cu"><h2>Các số trước</h2>{cu}</div>' if cu else "").items():
         page = page.replace("{{" + k + "}}", v)
     (OUT / day / "index.html").write_text(page, "utf-8")
     (OUT / "index.html").write_text(page, "utf-8")
-    shutil.copy(ROOT / "page-flip.js", OUT / "page-flip.js")
+    for f in [*ROOT.glob("*.js"), *ROOT.glob("*.webp")]:
+        shutil.copy(f, OUT / f.name)
 
     msg = "\n".join([f"📰 ĐIỂM TIN 24H - {date_vn}", ""] + [f"{i}. {t} ({b})" for i, (t, b) in enumerate(tin_zalo(papers), 1)]
                     + ["", "👉 Mời cô chú anh chị bấm vào đây, chọn báo để đọc:", f"{SITE}{day}/", "", f"Nguồn: {ten_bao}"])

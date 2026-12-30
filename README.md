@@ -27,6 +27,9 @@ Báo tự tạo khoảng 5:47 sáng (giờ Việt Nam), có hôm trễ. Muốn t
 | `mau.html` | Mẫu cuốn báo lật và thanh Tùy chỉnh |
 | `mau-chon.html` | Mẫu trang chọn báo |
 | `mau-zalo.html` | Mẫu trang tin soạn sẵn |
+| `be-co.js` | Bé Cò Đưa Tin: hình vẽ, lời chào và các mẹo (dòng `MEO`) |
+| `hinh-nen.js` | Danh sách 6 hình nền và phần cho người đọc tự đổi |
+| Các file `.webp` | Ảnh nền |
 | `page-flip.js` | Thư viện lật trang StPageFlip 2.0.7 (giấy phép MIT) |
 | `.github/workflows/hang-ngay.yml` | Hẹn giờ chạy |
 | `docs/` | Các số báo đã tạo, đừng xóa |
@@ -45,4 +48,6 @@ Sửa xong nhớ chạy lại workflow.
 - **Actions có dấu ✗ đỏ:** bấm vào xem dòng báo lỗi. Số báo cũ vẫn mở được.
 
 ## Bản quyền
-Tiêu đề và đoạn dẫn thuộc về các báo, mỗi tin đều có link bài gốc. Đây là bản điểm tin nội bộ, phi thương mại, không phải trang chính thức của các báo.
+Tiêu đề và đoạn dẫn thuộc về các báo, mỗi tin đều có link bài gốc. Nhân vật **Cò Đưa Tin CB11TĐ** được tạo riêng cho trang này, vui lòng không sao chép hoặc dùng lại khi chưa được đồng ý.
+
+Đây là bản điểm tin nội bộ, phi thương mại, không phải trang chính thức của các báo.

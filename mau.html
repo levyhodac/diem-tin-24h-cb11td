@@ -4,14 +4,14 @@
 <title>{{TITLE}}</title>
 <meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{DESC}}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Noto+Serif:wght@400;700&family=Roboto:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Playfair+Display:wght@800&family=Noto+Serif:wght@400;700&family=Roboto:wght@400;700&display=swap">
 <style>
 :root{--nen:#fff;--chu:#5a2d0c;--nhan:#a31515;--link:#0b4f9e;--font:Roboto,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 body{background:#d9dde1;font-family:var(--font);color:#000;overflow-x:hidden}
-#stage{display:flex;justify-content:center;align-items:center;height:calc(100dvh - 72px);overflow:hidden}
+#stage{display:flex;justify-content:center;align-items:center;height:calc(100dvh - 64px);overflow:hidden}
 .page{background:var(--nen);color:var(--chu);overflow:hidden;font-size:20px}
-.in{height:100%;padding:16px 18px 30px;overflow:hidden}
+.in{height:100%;padding:16px 18px 66px;overflow:hidden}
 h3{color:var(--nhan);font-size:1em;border-bottom:3px solid var(--nhan);padding-bottom:4px;margin-bottom:.6em}
 article{padding-bottom:.7em;margin-bottom:.7em;border-bottom:1px solid #999}
 article:last-child{border:0}
@@ -20,22 +20,34 @@ p{font-size:1em;line-height:1.4}
 a{color:var(--link);font-weight:bold}
 article a{display:inline-block;padding:.35em 0}
 small{font-size:.8em;margin-left:1em}
-footer{position:absolute;bottom:6px;width:100%;text-align:center;font-size:16px}
-.cover header{background:#a31515;color:#fff;margin:-16px -18px 1em;padding:1.1em 18px;text-align:center}
-.cover h1{font-size:2em;line-height:1.15}
+footer{position:absolute;bottom:20px;width:100%;text-align:center;font-size:16px}
+.cover{background:#fbf6ea url({{SITE}}nen-giay.webp)}
+.cover:before{content:"";position:absolute;left:0;top:0;width:52%;aspect-ratio:760/500;background:url({{SITE}}goc-co.webp) 0 0/100% 100%}
+.cover:after{content:"";position:absolute;right:0;bottom:0;width:46%;aspect-ratio:862/658;background:url({{SITE}}goc-sen.webp) 0 0/100% 100%;opacity:.5;pointer-events:none}
+.cover .in{position:relative;z-index:1}
+.cover header{margin:0 0 .7em;padding-top:3.1em;text-align:center}
+.cover h1{font:800 2.1em/1.1 "Playfair Display",Georgia,serif;color:#a31515;padding-left:18%}
+.toi .cover{background:var(--nen)}.toi .cover:before,.toi .cover:after{display:none}.toi .cover h1{color:#ff9a9a}
+#stage{position:relative}
+.lat{position:absolute;z-index:50;bottom:8px;display:flex;align-items:center;gap:4px;height:54px;border:0;background:none;color:var(--nhan);font-size:17px;padding:0 6px;min-height:0}
+html:not(.toi) .lat{background:#ffffffd0;border-radius:27px}
+.lat svg{height:48px;width:auto;pointer-events:none}
+.lat:disabled{visibility:hidden}
+.cuoi-bao:before{display:none}
+.cover .be-co{margin-bottom:.8em}
 .cover b,.cover i{display:block;margin-top:.4em}
 .cover ol,.cover ul{padding-left:1.4em}
 .cover li{margin-bottom:.65em;line-height:1.35;font-weight:bold}
 .note{font-size:.85em;margin-top:1.5em}
-nav{height:72px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px}
+nav{height:64px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px}
 button{font:bold 18px Roboto,Arial,sans-serif;border:2px solid #444;border-radius:8px;background:#fff;color:#000;cursor:pointer;min-height:46px;padding:0 10px}
-nav button{height:56px;flex:1;max-width:190px;padding:0 4px}
-nav .nut{display:flex;align-items:center;justify-content:center;height:56px;flex:1;max-width:190px;border:2px solid #444;border-radius:8px;background:#fff;color:#000;font:bold 18px Roboto,Arial,sans-serif;text-decoration:none}
+nav button{height:50px;flex:1;max-width:190px;padding:0 4px}
+nav .nut{display:flex;align-items:center;justify-content:center;height:50px;flex:1;max-width:190px;border:2px solid #444;border-radius:8px;background:#fff;color:#000;font:bold 18px Roboto,Arial,sans-serif;text-decoration:none}
 @media(max-width:480px){nav{gap:5px;padding:6px}nav button,nav .nut{font-size:16px;padding:0 1px;white-space:nowrap}}
 .cover .ten{font-size:1.35em}
 nav button:disabled{opacity:.35}
 #num{display:block;font-size:15px;font-weight:normal}
-#tb{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(100%,560px);max-height:calc(100dvh - 84px);overflow:auto;z-index:99;background:#fff;color:#000;border:2px solid #444;border-radius:10px;padding:12px;font:17px Roboto,Arial,sans-serif}
+#tb{position:fixed;left:50%;transform:translateX(-50%);bottom:68px;width:min(100%,560px);max-height:calc(100dvh - 76px);overflow:auto;z-index:99;background:#fff;color:#000;border:2px solid #444;border-radius:10px;padding:12px;font:17px Roboto,Arial,sans-serif}
 #tb[hidden]{display:none}
 #tb div{margin-bottom:10px}
 #tb b{display:block;margin-bottom:5px}
@@ -46,27 +58,31 @@ nav button:disabled{opacity:.35}
 #tb .cuoi button{flex:1}
 body.plain #stage{display:block;height:auto;overflow:visible}
 body.plain .page{position:relative;max-width:600px;margin:0 auto 12px}
-body.plain nav{display:none}
-</style></head><body>
+body.plain .lat,body.plain nav{display:none}
+</style><script src="{{SITE}}hinh-nen.js"></script></head><body>
 <div id="stage"><div id="book">
 {{PAGES}}
-</div></div>
+</div>
+<button id="prev" class="lat" data-dau>‹ Trước</button><button id="next" class="lat" data-dau>Sau ›</button></div>
 <div id="tb" hidden></div>
-<nav><button id="prev">‹ Trước</button><a class="nut" href="../">Chọn báo</a><button id="mo" aria-expanded="false">Tùy chỉnh<span id="num"></span></button><button id="next">Sau ›</button></nav>
-<script src="{{SITE}}page-flip.js"></script>
+<nav><a class="nut" href="../">Chọn báo</a><button id="mo" aria-expanded="false">Tùy chỉnh<span id="num"></span></button></nav>
+<script src="{{SITE}}page-flip.js"></script><script src="{{SITE}}be-co.js"></script>
 <script>
 (function(){
   // ===== Thanh tùy chỉnh: lựa chọn được nhớ trên máy của từng người =====
-  var MAC={nen:'#ffffff',chu:'#5a2d0c',font:'Roboto',co:'1'},K='diemtin-tuychinh',C={},$=function(i){return document.getElementById(i)};
+  var MAC={nen:'#ffffff',chu:'#5a2d0c',font:'Roboto',co:'1',be:'1',anh:'1'},K='diemtin-tuychinh',C={},$=function(i){return document.getElementById(i)};
   try{C=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
   for(var k in MAC)if(!C[k])C[k]=MAC[k];
   var CHON=[['co','Cỡ chữ',[['0.85','Nhỏ'],['1','Vừa'],['1.2','To'],['1.45','Rất to']]],
     ['font','Kiểu chữ',[['Roboto','Roboto'],['Be Vietnam Pro','Be Vietnam'],['Noto Serif','Có chân']]],
     ['nen','Màu nền',[['#ffffff','Trắng'],['#fff6dc','Vàng nhạt'],['#e3f1e5','Xanh nhạt'],['#121212','Đen']]],
-    ['chu','Màu chữ',[['#5a2d0c','Nâu'],['#000000','Đen'],['#0a2a66','Xanh đậm'],['#ffffff','Trắng']]]];
+    ['chu','Màu chữ',[['#5a2d0c','Nâu'],['#000000','Đen'],['#0a2a66','Xanh đậm'],['#ffffff','Trắng']]],
+    ['anh','Hình nền bìa báo',window.HINH_NEN||[['1','Cờ và sen']]],
+    ['be','Bé cò',[['1','Hiện'],['0','Ẩn']]]];
   function toi(c){return c==='#121212'}
   function mau(){
     var r=document.documentElement.style,d=toi(C.nen);
+    document.documentElement.classList.toggle('toi',d);document.documentElement.classList.toggle('an-co',C.be==='0');
     r.setProperty('--nen',C.nen);r.setProperty('--chu',C.chu);r.setProperty('--font','"'+C.font+'",Arial,sans-serif');
     r.setProperty('--nhan',d?'#ff9a9a':'#a31515');r.setProperty('--link',d?'#8cc4ff':'#0b4f9e');
     document.querySelectorAll('#tb [data-k]').forEach(function(b){b.setAttribute('aria-pressed',C[b.dataset.k]===b.dataset.v)});
@@ -87,7 +103,7 @@ body.plain nav{display:none}
     var k=b.dataset.k;C[k]=b.dataset.v;
     // Không để chữ trùng màu nền
     if(toi(C.nen)!==(C.chu==='#ffffff')){if(k==='nen')C.chu=toi(C.nen)?'#ffffff':MAC.chu;else C.nen=C.chu==='#ffffff'?'#121212':'#ffffff'}
-    luu();mau();if(k==='co'||k==='font')taiLai();
+    luu();mau();if(k==='co'||k==='font'||k==='be'||k==='anh')taiLai();
   };
   mau();if(ss('dt-mo'))hien(true);
   // Chờ font tải xong (tối đa 2,5 giây) rồi mới dàn trang
@@ -119,6 +135,8 @@ body.plain nav{display:none}
   var f=new St.PageFlip(document.getElementById('book'),{width:w,height:H,size:'fixed',usePortrait:one,showCover:true,
     startPage:start,flippingTime:700,maxShadowOpacity:.4,mobileScrollSupport:false,disableFlipByClick:true});
   f.loadFromHTML(pages);
+  // Đặt hai đầu cò vào hai góc dưới của cuốn báo
+  var le=(W-(one?w:w*2))/2;$('prev').style.left=le+'px';$('next').style.right=le+'px';$('next').appendChild($('next').querySelector('svg')||document.createElement('i'));
   var pv=document.getElementById('prev'),nx=document.getElementById('next');
   function upd(i){
     document.getElementById('num').textContent=(i+1)+' / '+pages.length;
