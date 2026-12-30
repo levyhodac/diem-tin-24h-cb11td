@@ -8,12 +8,15 @@
 *{box-sizing:border-box;margin:0}
 body{position:relative;min-height:100vh;overflow-x:hidden;background:#fbf6ea url(https://levyhodac.github.io/diem-tin-24h-cb11td/nen-giay.webp);color:var(--chu);font:calc(19px*var(--co))/1.4 var(--font)}
 body:before{content:"";position:absolute;left:0;top:0;width:min(56vw,400px);aspect-ratio:760/500;background:url(https://levyhodac.github.io/diem-tin-24h-cb11td/goc-co.webp) 0 0/100% 100% no-repeat}
-body:after{content:"";position:absolute;right:0;bottom:0;width:min(64vw,420px);aspect-ratio:862/658;background:url(https://levyhodac.github.io/diem-tin-24h-cb11td/goc-sen.webp) 100% 100%/100% 100% no-repeat;pointer-events:none}
+body:after{content:"";position:absolute;right:0;bottom:64px;width:min(64vw,420px);aspect-ratio:862/658;background:url(https://levyhodac.github.io/diem-tin-24h-cb11td/goc-sen.webp) 100% 100%/100% 100% no-repeat;pointer-events:none}
 header{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:clamp(76px,22vw,120px) 16px 4px;text-align:center}
 h1{font:800 2.5em/1.1 "Playfair Display",Georgia,serif;color:#a31515;padding-left:18%}
 .ngay{display:inline-block;margin:.6em 0 .3em;background:#a31515;color:#fff;font-weight:bold;padding:.35em 1.6em;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%)}
 .toi body{background:#121212}.toi body:before,.toi body:after{display:none}.toi h1{color:#ff9a9a;padding-left:0}.toi header{padding-top:24px}
-main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:10px 16px min(46vw,300px)}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:10px 16px calc(64px + min(46vw,300px))}
+.tc{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;padding:7px;background:#fffdf8ee;border-top:1px solid #e3d3b4}
+.tc button{width:230px;height:50px;border:1.5px solid #8a7a6a;border-radius:10px;background:#fff;color:#5a2d0c;font:bold 18px Roboto,Arial,sans-serif;cursor:pointer}
+.toi .tc{background:#222e;border-color:#444}
 .be-co{margin-bottom:16px!important}
 h2{font-size:1.15em;margin:4px 0 12px}
 .bao{position:relative;display:block;background:var(--nen);border:2px solid #e3d3b4;border-left:7px solid #a31515;border-radius:14px;box-shadow:0 3px 10px #5a2d0c22;padding:14px 44px 14px 16px;margin-bottom:14px;color:var(--chu);text-decoration:none}
@@ -37,9 +40,11 @@ if(C.font)r.setProperty('--font','"'+C.font+'",Arial,sans-serif');if(C.co)r.setP
 <h2>Mời cô chú anh chị chọn báo:</h2>
 <a class="bao" href="https://levyhodac.github.io/diem-tin-24h-cb11td/2026-12-30/dang-cong-san/"><b>Cổng thông tin điện tử Đảng Cộng sản Việt Nam</b><span>Nâng cao năng lực tham mưu chiến lược, chủ động điều hành kinh tế vĩ mô và chính sách tài khóa</span></a>
 <a class="bao" href="https://levyhodac.github.io/diem-tin-24h-cb11td/2026-12-30/thanh-nien/"><b>Báo Thanh Niên</b><span>Hai sáng kiến của Việt Nam tại Hội nghị cấp cao Mê Kông - Lan Thương</span></a>
-<a class="bao" href="https://levyhodac.github.io/diem-tin-24h-cb11td/2026-12-30/tuoi-tre/"><b>Báo Tuổi Trẻ</b><span>Từ kỹ sư phân xưởng đến 34 năm chèo lái Vinamilk, bà Mai Kiều Liên rời ghế, đề cử con gái vào HĐQT</span></a>
-<a class="bao" href="https://levyhodac.github.io/diem-tin-24h-cb11td/2026-12-30/nhan-dan/"><b>Báo Nhân Dân</b><span>Lực lượng vũ trang tỉnh Điện Biên chuẩn bị Lễ Thượng cờ chào năm mới 2027</span></a>
+<a class="bao" href="https://levyhodac.github.io/diem-tin-24h-cb11td/2026-12-30/tuoi-tre/"><b>Báo Tuổi Trẻ</b><span>Về ngủ nhà cha mẹ mà không thông báo lưu trú có bị &#x27;phạt 1 triệu đồng&#x27;?</span></a>
+<a class="bao" href="https://levyhodac.github.io/diem-tin-24h-cb11td/2026-12-30/nhan-dan/"><b>Báo Nhân Dân</b><span>Tiếp tục khẳng định bản lĩnh, trí tuệ, xứng đáng là trụ cột tri thức khoa học của đất nước</span></a>
 <div class="doi-nen"><h2>Đổi hình nền theo ý thích</h2><div></div></div>
 
 <p class="note">Tin và đoạn dẫn lấy từ các báo, bản quyền thuộc về từng báo. Đây là bản điểm tin nội bộ, phi thương mại, không phải trang chính thức của các báo.</p>
-</main><script src="https://levyhodac.github.io/diem-tin-24h-cb11td/be-co.js"></script></body></html>
+</main>
+<div id="tb" hidden></div><nav class="tc"><button type="button" id="mo" aria-expanded="false">Tùy chỉnh</button></nav>
+<script src="https://levyhodac.github.io/diem-tin-24h-cb11td/be-co.js"></script><script src="https://levyhodac.github.io/diem-tin-24h-cb11td/tuy-chinh.js"></script></body></html>

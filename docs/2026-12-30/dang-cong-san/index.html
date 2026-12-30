@@ -41,22 +41,13 @@ html:not(.toi) .lat{background:#ffffffd0;border-radius:27px}
 .cover li{margin-bottom:.65em;line-height:1.35;font-weight:bold}
 .note{font-size:.85em;margin-top:1.5em}
 nav{height:64px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px}
-button{font:bold 18px Roboto,Arial,sans-serif;border:2px solid #444;border-radius:8px;background:#fff;color:#000;cursor:pointer;min-height:46px;padding:0 10px}
+button{font:bold 18px Roboto,Arial,sans-serif;border:1.5px solid #8a7a6a;border-radius:10px;background:#fff;color:#5a2d0c;cursor:pointer;min-height:46px;padding:0 10px}
 nav button{height:50px;flex:1;max-width:190px;padding:0 4px}
-nav .nut{display:flex;align-items:center;justify-content:center;height:50px;flex:1;max-width:190px;border:2px solid #444;border-radius:8px;background:#fff;color:#000;font:bold 18px Roboto,Arial,sans-serif;text-decoration:none}
+nav .nut{display:flex;align-items:center;justify-content:center;height:50px;flex:1;max-width:190px;border:1.5px solid #8a7a6a;border-radius:10px;background:#fff;color:#5a2d0c;font:bold 18px Roboto,Arial,sans-serif;text-decoration:none}
 @media(max-width:480px){nav{gap:5px;padding:6px}nav button,nav .nut{font-size:16px;padding:0 1px;white-space:nowrap}}
 .cover .ten{font-size:1.35em}
 nav button:disabled{opacity:.35}
 #num{display:block;font-size:15px;font-weight:normal}
-#tb{position:fixed;left:50%;transform:translateX(-50%);bottom:68px;width:min(100%,560px);max-height:calc(100dvh - 76px);overflow:auto;z-index:99;background:#fff;color:#000;border:2px solid #444;border-radius:10px;padding:12px;font:17px Roboto,Arial,sans-serif}
-#tb[hidden]{display:none}
-#tb div{margin-bottom:10px}
-#tb b{display:block;margin-bottom:5px}
-#tb span{display:flex;flex-wrap:wrap;gap:6px}
-#tb span button{flex:1 1 auto;font-size:16px;font-weight:normal}
-#tb button[aria-pressed=true]{outline:4px solid #0b5cad;font-weight:bold}
-#tb .cuoi{display:flex;gap:8px;margin:0}
-#tb .cuoi button{flex:1}
 body.plain #stage{display:block;height:auto;overflow:visible}
 body.plain .page{position:relative;max-width:600px;margin:0 auto 12px}
 body.plain .lat,body.plain nav{display:none}
@@ -75,46 +66,10 @@ body.plain .lat,body.plain nav{display:none}
 <button id="prev" class="lat" data-dau>‹ Trước</button><button id="next" class="lat" data-dau>Sau ›</button></div>
 <div id="tb" hidden></div>
 <nav><a class="nut" href="../">Chọn báo</a><button id="mo" aria-expanded="false">Tùy chỉnh<span id="num"></span></button></nav>
-<script src="https://levyhodac.github.io/diem-tin-24h-cb11td/page-flip.js"></script><script src="https://levyhodac.github.io/diem-tin-24h-cb11td/be-co.js"></script>
+<script src="https://levyhodac.github.io/diem-tin-24h-cb11td/page-flip.js"></script><script src="https://levyhodac.github.io/diem-tin-24h-cb11td/be-co.js"></script><script src="https://levyhodac.github.io/diem-tin-24h-cb11td/tuy-chinh.js"></script>
 <script>
 (function(){
-  // ===== Thanh tùy chỉnh: lựa chọn được nhớ trên máy của từng người =====
-  var MAC={nen:'#ffffff',chu:'#5a2d0c',font:'Roboto',co:'1',be:'1',anh:'1'},K='diemtin-tuychinh',C={},$=function(i){return document.getElementById(i)};
-  try{C=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-  for(var k in MAC)if(!C[k])C[k]=MAC[k];
-  var CHON=[['co','Cỡ chữ',[['0.85','Nhỏ'],['1','Vừa'],['1.2','To'],['1.45','Rất to']]],
-    ['font','Kiểu chữ',[['Roboto','Roboto'],['Be Vietnam Pro','Be Vietnam'],['Noto Serif','Có chân']]],
-    ['nen','Màu nền',[['#ffffff','Trắng'],['#fff6dc','Vàng nhạt'],['#e3f1e5','Xanh nhạt'],['#121212','Đen']]],
-    ['chu','Màu chữ',[['#5a2d0c','Nâu'],['#000000','Đen'],['#0a2a66','Xanh đậm'],['#ffffff','Trắng']]],
-    ['anh','Hình nền bìa báo',window.HINH_NEN||[['1','Cờ và sen']]],
-    ['be','Bé cò',[['1','Hiện'],['0','Ẩn']]]];
-  function toi(c){return c==='#121212'}
-  function mau(){
-    var r=document.documentElement.style,d=toi(C.nen);
-    document.documentElement.classList.toggle('toi',d);document.documentElement.classList.toggle('an-co',C.be==='0');
-    r.setProperty('--nen',C.nen);r.setProperty('--chu',C.chu);r.setProperty('--font','"'+C.font+'",Arial,sans-serif');
-    r.setProperty('--nhan',d?'#ff9a9a':'#a31515');r.setProperty('--link',d?'#8cc4ff':'#0b4f9e');
-    document.querySelectorAll('#tb [data-k]').forEach(function(b){b.setAttribute('aria-pressed',C[b.dataset.k]===b.dataset.v)});
-  }
-  function luu(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}}
-  function ss(k,v){try{if(v===undefined){v=sessionStorage.getItem(k);sessionStorage.removeItem(k);return v}sessionStorage.setItem(k,v)}catch(e){}}
-  var tb=$('tb'),dangXem=function(){return ''};
-  tb.innerHTML=CHON.map(function(g){return '<div><b>'+g[1]+'</b><span>'+g[2].map(function(o){
-    var st=g[0]==='nen'?'background:'+o[0]+';color:'+(toi(o[0])?'#fff':'#000'):g[0]==='chu'?'color:'+o[0]+(o[0]==='#ffffff'?';background:#121212':''):g[0]==='font'?"font-family:'"+o[0]+"'":'';
-    return '<button data-k="'+g[0]+'" data-v="'+o[0]+'" style="'+st+'">'+o[1]+'</button>'}).join('')+'</span></div>'}).join('')
-    +'<div class="cuoi"><button id="lai">Về mặc định</button><button id="an">Ẩn thanh này</button></div>';
-  function hien(v){tb.hidden=!v;$('mo').setAttribute('aria-expanded',v)}
-  function taiLai(){ss('dt-mo','1');ss('dt-bai',dangXem());location.reload()}
-  $('mo').onclick=function(){hien(tb.hidden)};$('an').onclick=function(){hien(false)};
-  $('lai').onclick=function(){for(var k in MAC)C[k]=MAC[k];luu();taiLai()};
-  tb.onclick=function(e){
-    var b=e.target.closest('[data-k]');if(!b||C[b.dataset.k]===b.dataset.v)return;
-    var k=b.dataset.k;C[k]=b.dataset.v;
-    // Không để chữ trùng màu nền
-    if(toi(C.nen)!==(C.chu==='#ffffff')){if(k==='nen')C.chu=toi(C.nen)?'#ffffff':MAC.chu;else C.nen=C.chu==='#ffffff'?'#121212':'#ffffff'}
-    luu();mau();if(k==='co'||k==='font'||k==='be'||k==='anh')taiLai();
-  };
-  mau();if(ss('dt-mo'))hien(true);
+  var TC=window.TC,C=TC.C,ss=TC.ss,$=function(i){return document.getElementById(i)};
   // Chờ font tải xong (tối đa 2,5 giây) rồi mới dàn trang
   var cho=document.fonts?Promise.all([400,700].map(function(w){return document.fonts.load(w+' 20px "'+C.font+'"','Điểm tin ấệữ')})).catch(function(){}):Promise.resolve();
   Promise.race([cho,new Promise(function(r){setTimeout(r,2500)})]).then(dan);
@@ -152,7 +107,7 @@ body.plain .lat,body.plain nav{display:none}
     pv.disabled=i===0;nx.disabled=i>=pages.length-1||(!one&&pages.length%2===1&&i+2>=pages.length);
     history.replaceState(null,'','#p='+(i+1));
   }
-  dangXem=function(){var l=pages[f.getCurrentPageIndex()].querySelector('article a');return l?l.href:''};
+  TC.dangXem=function(){var l=pages[f.getCurrentPageIndex()].querySelector('article a');return l?l.href:''};
   f.on('flip',function(e){upd(e.data)});upd(start);
   function back(){var c=f.getSettings();c.disableFlipByClick=false;f.flipPrev();c.disableFlipByClick=true}
   // Hai nút góc: tự xử lý ngay khi nhấc tay, không để thư viện lật nhận chuột/chạm ở đây
