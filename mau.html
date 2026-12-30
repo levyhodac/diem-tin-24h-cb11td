@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Noto+Serif:wght@400;700&family=Roboto:wght@400;700&display=swap">
 <style>
-:root{--nen:#fff;--chu:#000;--nhan:#a31515;--link:#0b4f9e;--font:Roboto,Arial,sans-serif}
+:root{--nen:#fff;--chu:#5a2d0c;--nhan:#a31515;--link:#0b4f9e;--font:Roboto,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 body{background:#d9dde1;font-family:var(--font);color:#000;overflow-x:hidden}
 #stage{display:flex;justify-content:center;align-items:center;height:calc(100dvh - 72px);overflow:hidden}
@@ -30,6 +30,9 @@ footer{position:absolute;bottom:6px;width:100%;text-align:center;font-size:16px}
 nav{height:72px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px}
 button{font:bold 18px Roboto,Arial,sans-serif;border:2px solid #444;border-radius:8px;background:#fff;color:#000;cursor:pointer;min-height:46px;padding:0 10px}
 nav button{height:56px;flex:1;max-width:190px;padding:0 4px}
+nav .nut{display:flex;align-items:center;justify-content:center;height:56px;flex:1;max-width:190px;border:2px solid #444;border-radius:8px;background:#fff;color:#000;font:bold 18px Roboto,Arial,sans-serif;text-decoration:none}
+@media(max-width:480px){nav{gap:5px;padding:6px}nav button,nav .nut{font-size:16px;padding:0 1px;white-space:nowrap}}
+.cover .ten{font-size:1.35em}
 nav button:disabled{opacity:.35}
 #num{display:block;font-size:15px;font-weight:normal}
 #tb{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(100%,560px);max-height:calc(100dvh - 84px);overflow:auto;z-index:99;background:#fff;color:#000;border:2px solid #444;border-radius:10px;padding:12px;font:17px Roboto,Arial,sans-serif}
@@ -49,18 +52,18 @@ body.plain nav{display:none}
 {{PAGES}}
 </div></div>
 <div id="tb" hidden></div>
-<nav><button id="prev">‹ Trước</button><button id="mo" aria-expanded="false">Tùy chỉnh<span id="num"></span></button><button id="next">Sau ›</button></nav>
+<nav><button id="prev">‹ Trước</button><a class="nut" href="../">Chọn báo</a><button id="mo" aria-expanded="false">Tùy chỉnh<span id="num"></span></button><button id="next">Sau ›</button></nav>
 <script src="{{SITE}}page-flip.js"></script>
 <script>
 (function(){
   // ===== Thanh tùy chỉnh: lựa chọn được nhớ trên máy của từng người =====
-  var MAC={nen:'#ffffff',chu:'#000000',font:'Roboto',co:'1'},K='diemtin-tuychinh',C={},$=function(i){return document.getElementById(i)};
+  var MAC={nen:'#ffffff',chu:'#5a2d0c',font:'Roboto',co:'1'},K='diemtin-tuychinh',C={},$=function(i){return document.getElementById(i)};
   try{C=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
   for(var k in MAC)if(!C[k])C[k]=MAC[k];
   var CHON=[['co','Cỡ chữ',[['0.85','Nhỏ'],['1','Vừa'],['1.2','To'],['1.45','Rất to']]],
     ['font','Kiểu chữ',[['Roboto','Roboto'],['Be Vietnam Pro','Be Vietnam'],['Noto Serif','Có chân']]],
     ['nen','Màu nền',[['#ffffff','Trắng'],['#fff6dc','Vàng nhạt'],['#e3f1e5','Xanh nhạt'],['#121212','Đen']]],
-    ['chu','Màu chữ',[['#000000','Đen'],['#0a2a66','Xanh đậm'],['#5a2d0c','Nâu'],['#ffffff','Trắng']]]];
+    ['chu','Màu chữ',[['#5a2d0c','Nâu'],['#000000','Đen'],['#0a2a66','Xanh đậm'],['#ffffff','Trắng']]]];
   function toi(c){return c==='#121212'}
   function mau(){
     var r=document.documentElement.style,d=toi(C.nen);
@@ -83,7 +86,7 @@ body.plain nav{display:none}
     var b=e.target.closest('[data-k]');if(!b||C[b.dataset.k]===b.dataset.v)return;
     var k=b.dataset.k;C[k]=b.dataset.v;
     // Không để chữ trùng màu nền
-    if(toi(C.nen)!==(C.chu==='#ffffff')){if(k==='nen')C.chu=toi(C.nen)?'#ffffff':'#000000';else C.nen=C.chu==='#ffffff'?'#121212':'#ffffff'}
+    if(toi(C.nen)!==(C.chu==='#ffffff')){if(k==='nen')C.chu=toi(C.nen)?'#ffffff':MAC.chu;else C.nen=C.chu==='#ffffff'?'#121212':'#ffffff'}
     luu();mau();if(k==='co'||k==='font')taiLai();
   };
   mau();if(ss('dt-mo'))hien(true);

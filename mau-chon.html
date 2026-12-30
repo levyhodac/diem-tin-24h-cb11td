@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="Mời chọn báo: {{DESC}}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Noto+Serif:wght@400;700&family=Roboto:wght@400;700&display=swap">
+<style>
+:root{--nen:#fff;--chu:#5a2d0c;--link:#0b4f9e;--font:Roboto,Arial,sans-serif;--co:1}
+*{box-sizing:border-box;margin:0}
+body{background:var(--nen);color:var(--chu);font:calc(19px*var(--co))/1.4 var(--font)}
+header{background:#a31515;color:#fff;text-align:center;padding:20px 16px}
+h1{font-size:1.75em;line-height:1.2}
+main{max-width:640px;margin:0 auto;padding:16px}
+h2{font-size:1.15em;margin:4px 0 12px}
+.bao{display:block;border:3px solid var(--link);border-radius:12px;padding:14px 16px;margin-bottom:14px;color:var(--chu);text-decoration:none}
+.bao b{display:block;font-size:1.3em;color:var(--link)}
+.bao span{display:block;font-size:.95em}
+.tat{opacity:.6;border-style:dashed}
+.cu{margin-top:24px}.cu a{display:inline-block;color:var(--link);font-weight:bold;padding:10px 16px 10px 0}
+.note{font-size:.8em;margin-top:20px}
+</style></head><body>
+<script>
+(function(){var C={};try{C=JSON.parse(localStorage.getItem('diemtin-tuychinh'))||{}}catch(e){}
+var r=document.documentElement.style;
+if(C.nen)r.setProperty('--nen',C.nen);if(C.chu)r.setProperty('--chu',C.chu);
+if(C.nen==='#121212')r.setProperty('--link','#8cc4ff');
+if(C.font)r.setProperty('--font','"'+C.font+'",Arial,sans-serif');if(C.co)r.setProperty('--co',C.co)})();
+</script>
+<header><h1>{{TEN}}</h1><b>{{DATE}}</b><br>{{NHOM}}</header>
+<main><h2>Mời cô chú anh chị chọn báo:</h2>
+{{NUT}}
+{{CU}}
+<p class="note">Tin và đoạn dẫn lấy từ các báo, bản quyền thuộc về từng báo. Đây là bản điểm tin nội bộ, phi thương mại, không phải trang chính thức của các báo.</p>
+</main></body></html>
