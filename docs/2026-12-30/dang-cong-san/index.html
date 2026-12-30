@@ -4,14 +4,14 @@
 <title>Điểm tin 24h (Cổng thông tin điện tử Đảng Cộng sản Việt Nam) - Thứ Tư, 30/12/2026</title>
 <meta property="og:title" content="Điểm tin 24h (Cổng thông tin điện tử Đảng Cộng sản Việt Nam) - Thứ Tư, 30/12/2026"><meta property="og:description" content="Nâng cao năng lực tham mưu chiến lược, chủ động điều hành kinh tế vĩ mô và chính sách tài khóa">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Noto+Serif:wght@400;700&family=Roboto:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&family=Playfair+Display:wght@800&family=Noto+Serif:wght@400;700&family=Roboto:wght@400;700&display=swap">
 <style>
 :root{--nen:#fff;--chu:#5a2d0c;--nhan:#a31515;--link:#0b4f9e;--font:Roboto,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 body{background:#d9dde1;font-family:var(--font);color:#000;overflow-x:hidden}
-#stage{display:flex;justify-content:center;align-items:center;height:calc(100dvh - 72px);overflow:hidden}
+#stage{display:flex;justify-content:center;align-items:center;height:calc(100dvh - 64px);overflow:hidden}
 .page{background:var(--nen);color:var(--chu);overflow:hidden;font-size:20px}
-.in{height:100%;padding:16px 18px 30px;overflow:hidden}
+.in{height:100%;padding:16px 18px 66px;overflow:hidden}
 h3{color:var(--nhan);font-size:1em;border-bottom:3px solid var(--nhan);padding-bottom:4px;margin-bottom:.6em}
 article{padding-bottom:.7em;margin-bottom:.7em;border-bottom:1px solid #999}
 article:last-child{border:0}
@@ -20,22 +20,34 @@ p{font-size:1em;line-height:1.4}
 a{color:var(--link);font-weight:bold}
 article a{display:inline-block;padding:.35em 0}
 small{font-size:.8em;margin-left:1em}
-footer{position:absolute;bottom:6px;width:100%;text-align:center;font-size:16px}
-.cover header{background:#a31515;color:#fff;margin:-16px -18px 1em;padding:1.1em 18px;text-align:center}
-.cover h1{font-size:2em;line-height:1.15}
+footer{position:absolute;bottom:20px;width:100%;text-align:center;font-size:16px}
+.cover{background:#fbf6ea url(https://levyhodac.github.io/diem-tin-24h-cb11td/nen-giay.webp)}
+.cover:before{content:"";position:absolute;left:0;top:0;width:52%;aspect-ratio:760/500;background:url(https://levyhodac.github.io/diem-tin-24h-cb11td/goc-co.webp) 0 0/100% 100%}
+.cover:after{content:"";position:absolute;right:0;bottom:0;width:46%;aspect-ratio:862/658;background:url(https://levyhodac.github.io/diem-tin-24h-cb11td/goc-sen.webp) 0 0/100% 100%;opacity:.5;pointer-events:none}
+.cover .in{position:relative;z-index:1}
+.cover header{margin:0 0 .7em;padding-top:3.1em;text-align:center}
+.cover h1{font:800 2.1em/1.1 "Playfair Display",Georgia,serif;color:#a31515;padding-left:18%}
+.toi .cover{background:var(--nen)}.toi .cover:before,.toi .cover:after{display:none}.toi .cover h1{color:#ff9a9a}
+#stage{position:relative}
+.lat{position:absolute;z-index:50;bottom:8px;display:flex;align-items:center;gap:4px;height:54px;border:0;background:none;color:var(--nhan);font-size:17px;padding:0 6px;min-height:0}
+html:not(.toi) .lat{background:#ffffffd0;border-radius:27px}
+.lat svg{height:48px;width:auto;pointer-events:none}
+.lat:disabled{visibility:hidden}
+.cuoi-bao:before{display:none}
+.cover .be-co{margin-bottom:.8em}
 .cover b,.cover i{display:block;margin-top:.4em}
 .cover ol,.cover ul{padding-left:1.4em}
 .cover li{margin-bottom:.65em;line-height:1.35;font-weight:bold}
 .note{font-size:.85em;margin-top:1.5em}
-nav{height:72px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px}
+nav{height:64px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px}
 button{font:bold 18px Roboto,Arial,sans-serif;border:2px solid #444;border-radius:8px;background:#fff;color:#000;cursor:pointer;min-height:46px;padding:0 10px}
-nav button{height:56px;flex:1;max-width:190px;padding:0 4px}
-nav .nut{display:flex;align-items:center;justify-content:center;height:56px;flex:1;max-width:190px;border:2px solid #444;border-radius:8px;background:#fff;color:#000;font:bold 18px Roboto,Arial,sans-serif;text-decoration:none}
+nav button{height:50px;flex:1;max-width:190px;padding:0 4px}
+nav .nut{display:flex;align-items:center;justify-content:center;height:50px;flex:1;max-width:190px;border:2px solid #444;border-radius:8px;background:#fff;color:#000;font:bold 18px Roboto,Arial,sans-serif;text-decoration:none}
 @media(max-width:480px){nav{gap:5px;padding:6px}nav button,nav .nut{font-size:16px;padding:0 1px;white-space:nowrap}}
 .cover .ten{font-size:1.35em}
 nav button:disabled{opacity:.35}
 #num{display:block;font-size:15px;font-weight:normal}
-#tb{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;width:min(100%,560px);max-height:calc(100dvh - 84px);overflow:auto;z-index:99;background:#fff;color:#000;border:2px solid #444;border-radius:10px;padding:12px;font:17px Roboto,Arial,sans-serif}
+#tb{position:fixed;left:50%;transform:translateX(-50%);bottom:68px;width:min(100%,560px);max-height:calc(100dvh - 76px);overflow:auto;z-index:99;background:#fff;color:#000;border:2px solid #444;border-radius:10px;padding:12px;font:17px Roboto,Arial,sans-serif}
 #tb[hidden]{display:none}
 #tb div{margin-bottom:10px}
 #tb b{display:block;margin-bottom:5px}
@@ -46,10 +58,10 @@ nav button:disabled{opacity:.35}
 #tb .cuoi button{flex:1}
 body.plain #stage{display:block;height:auto;overflow:visible}
 body.plain .page{position:relative;max-width:600px;margin:0 auto 12px}
-body.plain nav{display:none}
-</style></head><body>
+body.plain .lat,body.plain nav{display:none}
+</style><script src="https://levyhodac.github.io/diem-tin-24h-cb11td/hinh-nen.js"></script></head><body>
 <div id="stage"><div id="book">
-<div class="page cover"><div class="in"><header><h1>Điểm tin 24h</h1><b class="ten">Cổng thông tin điện tử Đảng Cộng sản Việt Nam</b><b>Thứ Tư, 30/12/2026</b><i>Dành cho cô chú anh chị CB11TĐ</i></header><h3>Tin nổi bật</h3><ol><li>Nâng cao năng lực tham mưu chiến lược, chủ động điều hành kinh tế vĩ mô và chính sách tài khóa</li><li>Học và làm theo Bác từ trách nhiệm ở cơ sở</li><li>Khẳng định truyền thống đoàn kết, gắn bó và phát triển quan hệ láng giềng hữu nghị</li><li>Kiến tạo năng lực mới, lợi thế mới để xác lập vị thế phát triển của đất nước</li></ol></div></div>
+<div class="page cover"><div class="in"><header><h1>Điểm tin 24h</h1><b class="ten">Cổng thông tin điện tử Đảng Cộng sản Việt Nam</b><b>Thứ Tư, 30/12/2026</b><i>Dành cho cô chú anh chị CB11TĐ</i></header><button class="be-co" type="button" data-tin="12"><span class="loi">Kính chào cô chú anh chị!</span></button><h3>Tin nổi bật</h3><ol><li>Nâng cao năng lực tham mưu chiến lược, chủ động điều hành kinh tế vĩ mô và chính sách tài khóa</li><li>Học và làm theo Bác từ trách nhiệm ở cơ sở</li><li>Khẳng định truyền thống đoàn kết, gắn bó và phát triển quan hệ láng giềng hữu nghị</li></ol></div></div>
 <div class="page"><div class="in"><h3>Tin tức</h3><article><h2>Nâng cao năng lực tham mưu chiến lược, chủ động điều hành kinh tế vĩ mô và chính sách tài khóa</h2><p>(ĐCSVN) - Nâng cao năng lực tham mưu chiến lược, chủ động điều hành kinh tế vĩ mô, chính sách tài khóa và giá cả; phát huy vai trò là kinh tế trưởng của Chính phủ, phân tích, dự báo, nhận diện sớm cơ hội, rủi ro và xây dựng kịch…</p><a href="https://dangcongsan.vn/tin-hoat-dong/nang-cao-nang-luc-tham-muu-chien-luoc-chu-dong-dieu-hanh-kinh-te-vi-mo-va-chinh-sach-tai-khoa.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article><article><h2>Khẳng định truyền thống đoàn kết, gắn bó và phát triển quan hệ láng giềng hữu nghị</h2><p>(ĐCSVN) - Chiều 29/12, tại Trụ sở Trung ương Đảng, đồng chí Trần Cẩm Tú, Ủy viên Bộ Chính trị, Thường trực Ban Bí thư, Trưởng Ban Chỉ đạo quốc gia “Năm Đoàn kết hữu nghị Việt Nam-Lào 2027” và “Năm Hữu nghị Việt Nam-Campuchia…</p><a href="https://dangcongsan.vn/tin-hoat-dong/khang-dinh-truyen-thong-doan-ket-gan-bo-va-phat-trien-quan-he-lang-gieng-huu-nghi.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article></div><footer>2</footer></div>
 <div class="page"><div class="in"><h3>Tin tức</h3><article><h2>Kiến tạo năng lực mới, lợi thế mới để xác lập vị thế phát triển của đất nước</h2><p>(ĐCSVN) - Chiều 29/12, tại Hà Nội, Tổng Bí thư, Chủ tịch nước Tô Lâm làm việc với Ban Chính sách, chiến lược Trung ương và các cơ quan về Đề án Chiến lược quốc gia về nâng cao năng suất, chất lượng, năng lực cạnh tranh của nền…</p><a href="https://dangcongsan.vn/tin-hoat-dong/kien-tao-nang-luc-moi-loi-the-moi-de-xac-lap-vi-the-phat-trien-cua-dat-nuoc.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article><article><h2>[Ảnh] Tổng Bí thư, Chủ tịch nước Tô Lâm chủ trì làm việc về xây dựng chiến lược quốc gia về nâng cao năng suất, chất lượng, năng lực cạnh tranh của nền kinh tế</h2><p>(ĐCSVN) - Chiều 29/12, tại Trụ sở Trung ương Đảng, Tổng Bí thư, Chủ tịch nước Tô Lâm chủ trì cuộc làm việc với Ban Chính sách, chiến lược Trung ương và các cơ quan về xây dựng Đề án Chiến lược quốc gia về nâng cao năng suất, chất…</p><a href="https://dangcongsan.vn/tin-hoat-dong/-anh-tong-bi-thu-chu-tich-nuoc-to-lam-chu-tri-lam-viec-ve-xay-dung-chien-luoc-quoc-gia-ve-nang-cao-nang-suat-chat-luong-.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article></div><footer>3</footer></div>
 <div class="page"><div class="in"><h3>Tin tức</h3><article><h2>Quốc hội không ngừng đổi mới, xứng đáng với niềm tin, sự kỳ vọng của Đảng, cử tri và nhân dân</h2><p>(ĐCSVN) - Chiều 29/12, tại Nhà Quốc hội diễn ra Chương trình công bố 10 sự kiện tiêu biểu năm 2026 của Quốc hội - những dấu ấn của trí tuệ, bản lĩnh, đổi mới, trách nhiệm và khát vọng kiến tạo phát triển của Quốc hội Việt Nam gắn…</p><a href="https://dangcongsan.vn/tin-hoat-dong/quoc-hoi-khong-ngung-doi-moi-xung-dang-voi-niem-tin-su-ky-vong-cua-dang-cu-tri-va-nhan-dan.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article><article><h2>Công tác kiểm tra, giám sát phải chủ động, hiệu quả hơn, vừa giữ nghiêm kỷ luật, kỷ cương, vừa góp phần thúc đẩy phát triển</h2><p>(ĐCSVN) - Sáng 29/12, tại Hà Nội, Ban Bí thư Trung ương Đảng tổ chức hội nghị toàn quốc tổng kết công tác kiểm tra, giám sát và kỷ luật của Đảng năm 2026, triển khai nhiệm vụ năm 2027. Tổng Bí thư, Chủ tịch nước Tô Lâm chủ trì và…</p><a href="https://dangcongsan.vn/tin-hoat-dong/cong-tac-kiem-tra-giam-sat-phai-chu-dong-hieu-qua-hon-vua-giu-nghiem-ky-luat-ky-cuong-vua-gop-phan-thuc-day-phat-trien.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article></div><footer>4</footer></div>
@@ -57,24 +69,28 @@ body.plain nav{display:none}
 <div class="page"><div class="in"><h3>Tin tức</h3><article><h2>Việt Nam chủ động đóng góp định hướng hợp tác Mekong-Lan Thương trong giai đoạn mới</h2><p>(ĐCSVN)- Hội nghị cấp cao hợp tác Mekong-Lan Thương lần thứ 5 đánh dấu 10 năm hình thành và phát triển của cơ chế, đồng thời xác định những định hướng hợp tác trong giai đoạn tiếp theo.Bộ trưởng Ngoại giao Lê Hoài Trung khẳng…</p><a href="https://dangcongsan.vn/tin-hoat-dong/viet-nam-chu-dong-dong-gop-dinh-huong-hop-tac-mekong-lan-thuong-trong-giai-doan-moi.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article><article><h2>Kỷ luật, kỷ cương nghiêm minh, lấy chất lượng công tác làm thước đo đánh giá</h2><p>(ĐCSVN) - Phát biểu chỉ đạo tại hội nghị triển khai nhiệm vụ năm 2027 của Đảng bộ Quốc hội, Chủ tịch Quốc hội nhấn mạnh hai mục tiêu trọng tâm trong năm mới là kỷ luật, kỷ cương nghiêm minh và lấy chất lượng làm thước đo trách…</p><a href="https://dangcongsan.vn/tin-hoat-dong/ky-luat-ky-cuong-nghiem-minh-lay-chat-luong-cong-tac-lam-thuoc-do-danh-gia.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article></div><footer>6</footer></div>
 <div class="page"><div class="in"><h3>Tin tức</h3><article><h2>Thủ tướng Chính phủ Lê Minh Hưng dự Hội nghị triển khai nhiệm vụ năm 2027 của ngành Tài chính</h2><p>(ĐCSVN) - Chiều 29/12, tại Hà Nội, Thủ tướng Chính phủ Lê Minh Hưng dự, chỉ đạo Hội nghị tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027 ngành Tài chính. Cùng dự có Phó Thủ tướng Chính phủ Nguyễn Văn Thắng; lãnh đạo các…</p><a href="https://dangcongsan.vn/tin-hoat-dong/thu-tuong-chinh-phu-le-minh-hung-du-hoi-nghi-trien-khai-nhiem-vu-nam-2027-cua-nganh-tai-chinh.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article></div><footer>7</footer></div>
 <div class="page"><div class="in"><h3>Xây dựng Đảng</h3><article><h2>Học và làm theo Bác từ trách nhiệm ở cơ sở</h2><p>Học tập và làm theo tư tưởng, đạo đức, phương pháp, phong cách Hồ Chí Minh đã được cụ thể hóa trong công việc hằng ngày, qua trách nhiệm của cán bộ và hiệu quả giải quyết vấn đề người dân quan tâm. Thực tiễn ở cơ sở cho thấy…</p><a href="https://dangcongsan.vn/xay-dung-dang/hoc-va-lam-theo-bac-tu-trach-nhiem-o-co-so.html" target="_blank" rel="noopener">Đọc bài gốc ›</a><small>29/12</small></article></div><footer>8</footer></div>
-<div class="page cover"><div class="in"><h3>Các số trước</h3><ul><li>Đây là số đầu tiên.</li></ul><p class="note">Tin và đoạn dẫn lấy từ Cổng thông tin điện tử Đảng Cộng sản Việt Nam (dangcongsan.vn), bản quyền thuộc về nguồn tin. Đây là bản điểm tin nội bộ, phi thương mại, không phải ấn phẩm của Cổng thông tin điện tử Đảng Cộng sản Việt Nam.</p></div></div>
-</div></div>
+<div class="page cover cuoi-bao"><div class="in"><button class="be-co" type="button"><span class="loi">Cảm ơn cô chú anh chị đã đọc! Mời bấm "Chọn báo" để xem báo khác ạ.</span></button><h3>Các số trước</h3><ul><li>Đây là số đầu tiên.</li></ul><p class="note">Tin và đoạn dẫn lấy từ Cổng thông tin điện tử Đảng Cộng sản Việt Nam (dangcongsan.vn), bản quyền thuộc về nguồn tin. Đây là bản điểm tin nội bộ, phi thương mại, không phải ấn phẩm của Cổng thông tin điện tử Đảng Cộng sản Việt Nam.</p></div></div>
+</div>
+<button id="prev" class="lat" data-dau>‹ Trước</button><button id="next" class="lat" data-dau>Sau ›</button></div>
 <div id="tb" hidden></div>
-<nav><button id="prev">‹ Trước</button><a class="nut" href="../">Chọn báo</a><button id="mo" aria-expanded="false">Tùy chỉnh<span id="num"></span></button><button id="next">Sau ›</button></nav>
-<script src="https://levyhodac.github.io/diem-tin-24h-cb11td/page-flip.js"></script>
+<nav><a class="nut" href="../">Chọn báo</a><button id="mo" aria-expanded="false">Tùy chỉnh<span id="num"></span></button></nav>
+<script src="https://levyhodac.github.io/diem-tin-24h-cb11td/page-flip.js"></script><script src="https://levyhodac.github.io/diem-tin-24h-cb11td/be-co.js"></script>
 <script>
 (function(){
   // ===== Thanh tùy chỉnh: lựa chọn được nhớ trên máy của từng người =====
-  var MAC={nen:'#ffffff',chu:'#5a2d0c',font:'Roboto',co:'1'},K='diemtin-tuychinh',C={},$=function(i){return document.getElementById(i)};
+  var MAC={nen:'#ffffff',chu:'#5a2d0c',font:'Roboto',co:'1',be:'1',anh:'1'},K='diemtin-tuychinh',C={},$=function(i){return document.getElementById(i)};
   try{C=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
   for(var k in MAC)if(!C[k])C[k]=MAC[k];
   var CHON=[['co','Cỡ chữ',[['0.85','Nhỏ'],['1','Vừa'],['1.2','To'],['1.45','Rất to']]],
     ['font','Kiểu chữ',[['Roboto','Roboto'],['Be Vietnam Pro','Be Vietnam'],['Noto Serif','Có chân']]],
     ['nen','Màu nền',[['#ffffff','Trắng'],['#fff6dc','Vàng nhạt'],['#e3f1e5','Xanh nhạt'],['#121212','Đen']]],
-    ['chu','Màu chữ',[['#5a2d0c','Nâu'],['#000000','Đen'],['#0a2a66','Xanh đậm'],['#ffffff','Trắng']]]];
+    ['chu','Màu chữ',[['#5a2d0c','Nâu'],['#000000','Đen'],['#0a2a66','Xanh đậm'],['#ffffff','Trắng']]],
+    ['anh','Hình nền bìa báo',window.HINH_NEN||[['1','Cờ và sen']]],
+    ['be','Bé cò',[['1','Hiện'],['0','Ẩn']]]];
   function toi(c){return c==='#121212'}
   function mau(){
     var r=document.documentElement.style,d=toi(C.nen);
+    document.documentElement.classList.toggle('toi',d);document.documentElement.classList.toggle('an-co',C.be==='0');
     r.setProperty('--nen',C.nen);r.setProperty('--chu',C.chu);r.setProperty('--font','"'+C.font+'",Arial,sans-serif');
     r.setProperty('--nhan',d?'#ff9a9a':'#a31515');r.setProperty('--link',d?'#8cc4ff':'#0b4f9e');
     document.querySelectorAll('#tb [data-k]').forEach(function(b){b.setAttribute('aria-pressed',C[b.dataset.k]===b.dataset.v)});
@@ -95,7 +111,7 @@ body.plain nav{display:none}
     var k=b.dataset.k;C[k]=b.dataset.v;
     // Không để chữ trùng màu nền
     if(toi(C.nen)!==(C.chu==='#ffffff')){if(k==='nen')C.chu=toi(C.nen)?'#ffffff':MAC.chu;else C.nen=C.chu==='#ffffff'?'#121212':'#ffffff'}
-    luu();mau();if(k==='co'||k==='font')taiLai();
+    luu();mau();if(k==='co'||k==='font'||k==='be'||k==='anh')taiLai();
   };
   mau();if(ss('dt-mo'))hien(true);
   // Chờ font tải xong (tối đa 2,5 giây) rồi mới dàn trang
@@ -127,6 +143,8 @@ body.plain nav{display:none}
   var f=new St.PageFlip(document.getElementById('book'),{width:w,height:H,size:'fixed',usePortrait:one,showCover:true,
     startPage:start,flippingTime:700,maxShadowOpacity:.4,mobileScrollSupport:false,disableFlipByClick:true});
   f.loadFromHTML(pages);
+  // Đặt hai đầu cò vào hai góc dưới của cuốn báo
+  var le=(W-(one?w:w*2))/2;$('prev').style.left=le+'px';$('next').style.right=le+'px';$('next').appendChild($('next').querySelector('svg')||document.createElement('i'));
   var pv=document.getElementById('prev'),nx=document.getElementById('next');
   function upd(i){
     document.getElementById('num').textContent=(i+1)+' / '+pages.length;
