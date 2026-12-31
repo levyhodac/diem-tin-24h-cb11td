@@ -1,18 +1,18 @@
-31/12/2026 06:19
-https://dangcongsan.vn/tin-hoat-dong: 23 tin mới (trang có 23 bài, 23 bài rõ ngày)
+01/01/2027 06:19
+https://dangcongsan.vn/tin-hoat-dong: 22 tin mới (trang có 22 bài, 22 bài rõ ngày)
 https://dangcongsan.vn/xay-dung-dang: 1 tin mới (trang có 6 bài, 6 bài rõ ngày)
 XONG Cổng thông tin điện tử Đảng Cộng sản Việt Nam: 12 tin, 9 trang.
-https://thanhnien.vn/rss/chinh-tri.rss: 7 tin mới
+https://thanhnien.vn/rss/chinh-tri.rss: 3 tin mới
 https://thanhnien.vn/rss/thoi-su.rss: 50 tin mới
-https://thanhnien.vn/rss/the-gioi.rss: 24 tin mới
+https://thanhnien.vn/rss/the-gioi.rss: 28 tin mới
 https://thanhnien.vn/rss/home.rss: 60 tin mới
-XONG Báo Thanh Niên: 16 tin, 10 trang.
+XONG Báo Thanh Niên: 16 tin, 11 trang.
 https://tuoitre.vn/rss/thoi-su.rss: 50 tin mới
-https://tuoitre.vn/the-gioi.rss: 30 tin mới
+https://tuoitre.vn/the-gioi.rss: 21 tin mới
 https://tuoitre.vn/home.rss: 50 tin mới
 XONG Báo Tuổi Trẻ: 16 tin, 10 trang.
-https://nhandan.vn/rss/chinhtri-1171.rss: 43 tin mới
-https://nhandan.vn/rss/xahoi-1211.rss: 29 tin mới
-https://nhandan.vn/rss/thegioi-1231.rss: 10 tin mới
+https://nhandan.vn/rss/chinhtri-1171.rss: 18 tin mới
+https://nhandan.vn/rss/xahoi-1211.rss: 43 tin mới
+https://nhandan.vn/rss/thegioi-1231.rss: 7 tin mới
 https://nhandan.vn/rss/home.rss: 50 tin mới
 XONG Báo Nhân Dân: 16 tin, 10 trang.
